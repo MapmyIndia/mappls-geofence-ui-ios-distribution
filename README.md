@@ -13,11 +13,11 @@ To integrate Geofence SDK, it is important to pass an object of **MapplsMapView*
 
 ## Step 1 :-  [Setup your Project](#Setup-your-Project)
 
-To start with, the MapplsAPICore, MapplsAPIKit and MapplsMap frameworks are required to be added in your project. The Geofence Plugin can be integrated either using **Swift Package Manager** or **CocoaPods**.
+To start with, the MapplsAPICore, MapplsAPIKit and MapplsMap frameworks are required to be added in your project. The Geofence Plugin is integrated using **Swift Package Manager**.
 
 **Note:** Mappls's SDK keys are required to initialize the MapplsMap SDK. For more information on setting them, click [here](https://github.com/mappls-api/mappls-ios-sdk/). You can get the keys by login/signup on Mappls's developer [Dashboard](https://about.mappls.com/api/signup).
 
-### Option A :-  [Swift Package Manager](#Swift-Package-Manager)
+### [Swift Package Manager](#Swift-Package-Manager)
 
 MapplsGeofenceUI is distributed as a binary XCFramework via Swift Package Manager. When adding it via SPM, you must also add all of its runtime dependencies as explicit package dependencies, since binary targets do not resolve them automatically.
 
@@ -25,19 +25,19 @@ In Xcode, choose **File > Add Package Dependencies…** and add each of the foll
 
 | Package | Repository URL | Version |
 | :---- | :---- | :---- |
-| `MapplsGeofenceUI` | `https://github.com/MapmyIndia/mappls-geofence-ui-distribution.git` | `1.0.7` |
-| `MapplsAPICore` | `https://github.com/MapmyIndia/mappls-api-core-distribution.git` | `1.0.18` |
-| `MapplsAPIKit` | `https://github.com/MapmyIndia/mappls-api-kit-distribution.git` | `2.0.39` |
-| `MapplsMap` | `https://github.com/MapmyIndia/mappls-map-ios-distribution.git` | `6.0.2` |
+| `MapplsGeofenceUI` | `https://github.com/MapmyIndia/mappls-geofence-ui-distribution.git` | `1.0.8` |
+| `MapplsAPICore` | `https://github.com/mappls-api/mappls-api-core-ios-distribution.git` | `2.1.6` |
+| `MapplsAPIKit` | `https://github.com/mappls-api/mappls-api-kit-ios-distribution.git` | `3.0.10` |
+| `MapplsMap` | `https://github.com/mappls-api/mappls-map-ios-distribution.git` | `7.0.1` |
 
 Alternatively, declare them in your `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/MapmyIndia/mappls-geofence-ui-distribution.git", exact: "1.0.5"),
-    .package(url: "https://github.com/MapmyIndia/mappls-api-core-distribution.git", exact: "1.0.18"),
-    .package(url: "https://github.com/MapmyIndia/mappls-api-kit-distribution.git", exact: "2.0.39"),
-    .package(url: "https://github.com/MapmyIndia/mappls-map-ios-distribution.git", exact: "6.0.2")
+    .package(url: "https://github.com/MapmyIndia/mappls-geofence-ui-distribution.git", exact: "1.0.8"),
+    .package(url: "https://github.com/mappls-api/mappls-api-core-ios-distribution.git", exact: "2.1.6"),
+    .package(url: "https://github.com/mappls-api/mappls-api-kit-ios-distribution.git", exact: "3.0.10"),
+    .package(url: "https://github.com/mappls-api/mappls-map-ios-distribution.git", exact: "7.0.1")
 ],
 targets: [
     .target(
@@ -54,37 +54,21 @@ targets: [
 
 Then add the `MapplsGeofenceUI`, `MapplsAPICore`, `MapplsAPIKit` and `MapplsMap` library products to your app target.
 
-### Option B :-  [CocoaPods](#CocoaPods)
-
-The Geofence Plugin is also available on CocoaPods. Add the pod to your `Podfile`:
-
-```cocoapods
-pod 'MapplsGeofenceUI', '1.0.7'
-```
-
-The required dependencies (`MapplsAPICore` and `MapplsAPIKit`) are declared by the podspec and installed automatically.
-
-**Below are the commands to install the SDK using CocoaPods:**
-
-- `cd Your Project path`
-- `pod init`
-- `pod install`
-- `open your xcworkspace`
-
 ### [Dependencies](#Dependencies)
 
-MapplsGeofenceUI depends on the following Mappls SDKs. The versions below are the ones this release (`1.0.7`) is built and tested against.
+MapplsGeofenceUI depends on the following Mappls SDKs. The versions below are the ones this release (`1.0.8`) is built and tested against.
 
 | Dependency | Version | Repository (SPM) |
 | :---- | :---- | :---- |
-| `MapplsAPICore` | `1.0.18` | [mappls-api-core-distribution](https://github.com/MapmyIndia/mappls-api-core-distribution.git) |
-| `MapplsAPIKit` | `2.0.39` | [mappls-api-kit-distribution](https://github.com/MapmyIndia/mappls-api-kit-distribution.git) |
-| `MapplsMap` | `6.0.2` | [mappls-map-ios-distribution](https://github.com/MapmyIndia/mappls-map-ios-distribution.git) |
+| `MapplsAPICore` | `2.1.6` | [mappls-api-core-ios-distribution](https://github.com/mappls-api/mappls-api-core-ios-distribution.git) |
+| `MapplsAPIKit` | `3.0.10` | [mappls-api-kit-ios-distribution](https://github.com/mappls-api/mappls-api-kit-ios-distribution.git) |
+| `MapplsMap` | `7.0.1` | [mappls-map-ios-distribution](https://github.com/mappls-api/mappls-map-ios-distribution.git) |
 
 ### [Version History](#Version-History)
 
 | Version | Dated | Description |
 | :---- | :---- | :---- |
+| `1.0.8` | 11 Dec, 2026 | Added method provisioning check. Updated to MapplsAPICore 2.1.6, MapplsAPIKit 3.0.10 and MapplsMap 7.0.1. `shouldEnableDragging(controlPoint:)` is now required in `MapplsGeofenceViewDelegate`. |
 | `1.0.7` | 21 Oct, 2026 | Updated to the latest dependencies. |
 | `1.0.4` | 08 Oct, 2026 | Updated to the latest dependencies. |
 | `1.0.3` | 19 Dec, 2025 | Added a delegate method to stop polyline dragging and a new optional parameter called delegate in the init method. |
@@ -96,6 +80,8 @@ MapplsGeofenceUI depends on the following Mappls SDKs. The versions below are th
 
 ### [MapplsAPICore](#MapplsAPICore)
 It is required to set Mappls keys to use any MAPPL's SDK. Please refer the documentatation [here](MapplsAPICore.md).
+
+The geofence plugin must be provisioned for your credentials. If it is not, property setters and shape methods of `MapplsGeofenceView` log "Method Not Provisioned" and have no effect. Contact [apisupport@mappls.com](mailto:apisupport@mappls.com) to enable it.
 
 ## Step 3 :-  [Initialization of GeofenceViewUI](#Initialization)
 
@@ -394,7 +380,7 @@ To  set zoom of map.
     circleRadiusChanged(radius: Double) 
     ```
 
-    **3. Stop dragging :** To disable dragging of annotations. If return true then dragging will be disabled.
+    **3. Stop dragging :** To disable dragging of annotations. If return true then dragging will be disabled. This method has no default implementation, so your delegate must implement it (return `nil` for default behavior).
 
     ```swift
     shouldEnableDragging(controlPoint: MapplsControlPoint) -> Bool?

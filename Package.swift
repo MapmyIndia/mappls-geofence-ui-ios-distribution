@@ -17,7 +17,7 @@ let package = Package(
         .binaryTarget(
             name: "MapplsGeofenceUI",
             url: "https://mmi-api-team.s3.amazonaws.com/Mappls-SDKs/iOS_Legacy_Auth/MapplsGeofenceUI/MapplsGeofenceUI.xcframework-1.0.7.zip",
-            checksum: "6d5e6f8abea5076c775ec5afbf9d7a91818de28d3b5c69205205f01d19e62a72"
+            checksum: "691a2377b4de309767976fbba783f9acd1650f31acad57e190fcb85fa25db85e"
         )
     ]
 )
